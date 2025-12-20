@@ -1,0 +1,519 @@
+/* pages/post-detail/post-detail.wxss */
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 140rpx;
+}
+
+/* ========== 用户信息卡片 ========== */
+.user-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.publish-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ========== 详情卡片 ========== */
+.detail-card {
+  background-color: #fff;
+  margin-bottom: 20rpx;
+  padding: 0 32rpx;
+}
+
+.detail-section {
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.section-title text:last-child {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.section-content {
+  padding-left: 44rpx;
+}
+
+/* 日期显示 */
+.date-text {
+  font-size: 32rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+/* 换座信息 */
+.swap-info {
+  display: flex;
+  align-items: center;
+}
+
+.area-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+
+.area-box.from {
+  background-color: #ffe8e8;
+}
+
+.area-box.to {
+  background-color: #e8f9f8;
+}
+
+.area-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.area-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.area-list .area-value {
+  padding: 8rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 6rpx;
+  width: fit-content;
+}
+
+.arrow-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20rpx;
+}
+
+.arrow {
+  font-size: 48rpx;
+  color: #999;
+}
+
+/* 备注说明 */
+.remark-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 联系方式 */
+.contact-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.contact-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.copy-btn {
+  padding: 12rpx 32rpx;
+  background-color: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.copy-btn:active {
+  opacity: 0.8;
+}
+
+/* ========== 温馨提示 ========== */
+.tips-card {
+  background-color: #fff9e6;
+  margin: 0 24rpx 20rpx;
+  padding: 32rpx;
+  border-radius: 16rpx;
+  border: 2rpx dashed #ffd666;
+}
+
+.tips-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.tips-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tips-item {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 2;
+}
+
+/* ========== 底部操作按钮 ========== */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 8rpx;
+}
+
+.btn-contact {
+  background-color: #f5f5f5;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.btn-contact:active {
+  background-color: #e8e8e8;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-apply:active {
+  opacity: 0.8;
+}
+
+/* ========== 申请弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-dialog {
+  width: 650rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  max-height: 60vh;
+  overflow-y: scroll;
+  padding: 32rpx 40rpx;
+}
+
+.modal-item {
+  margin-bottom: 32rpx;
+}
+
+.modal-item:last-child {
+  margin-bottom: 0;
+}
+
+.modal-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.target-area-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.target-area-picker .placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.target-area-picker .selected {
+  color: #333;
+  font-size: 28rpx;
+}
+
+.picker-arrow {
+  color: #ccc;
+  font-size: 36rpx;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 24rpx 32rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.modal-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 24rpx 32rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 24rpx 40rpx 32rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.modal-btn.cancel {
+  background-color: #f5f5f5;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.modal-btn.cancel:active {
+  background-color: #e8e8e8;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.modal-btn.confirm:active {
+  opacity: 0.8;
+}
+
+/* ========== 选择器弹窗 ========== */
+.picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.3s;
+}
+
+.picker-dialog {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  max-height: 60vh;
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.picker-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-content {
+  max-height: 50vh;
+  overflow-y: scroll;
+  padding: 16rpx 0 32rpx;
+}
+
+.picker-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  font-size: 30rpx;
+  color: #333;
+  transition: background-color 0.3s;
+}
+
+.picker-option:active {
+  background-color: #f8f8f8;
+}
+
+.picker-option.active {
+  color: #667eea;
+  background-color: #f0f2ff;
+}
+
+.check-icon {
+  font-size: 32rpx;
+  color: #667eea;
+  font-weight: bold;
+}
