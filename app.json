@@ -2,9 +2,9 @@
   "pages": [
     "pages/index/index",
     "pages/apply-center/apply-center",
-    "pages/profile/profile",
     "pages/publish/publish",
-    "pages/post-detail/post-detail"
+    "pages/post-detail/post-detail",
+    "pages/profile/profile"
   ],
   "window": {
     "backgroundTextStyle": "light",
