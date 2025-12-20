@@ -1,47 +1,138 @@
 <!-- pages/index/index.wxml -->
-
-<!-- 整个页面容器 -->
-<view class="page">
-
+<view class="container">
+  
   <!-- 顶部筛选栏 -->
   <view class="filter-bar">
-    <text class="filter-text">筛选：日期 / 拥有区域 / 目标区域</text>
-  </view>
-
-  <!-- 换座帖列表 -->
-  <view class="post-list">
-
-    <!-- 单条换座帖卡片 -->
-    <view class="post-card">
-
-      <!-- 左侧头像 -->
-      <image
-        class="avatar"
-        src="https://via.placeholder.com/80"
-        mode="aspectFill"
-      />
-
-      <!-- 中间信息 -->
-      <view class="post-info">
-        <text class="nickname">IVL-选手昵称</text>
-        <text class="seat-info">拥有区域：A区 5排</text>
-        <text class="date">日期：2025-01-01</text>
-      </view>
-
-      <!-- 右侧发布时间 -->
-      <view class="post-time">
-        <text class="time-text">2小时前</text>
-      </view>
-
+    <view class="filter-item" bindtap="onFilterDate">
+      <text class="filter-text">{{filterDate || '日期'}}</text>
+      <text class="filter-icon">▼</text>
+    </view>
+    
+    <view class="filter-item" bindtap="onFilterFrom">
+      <text class="filter-text">{{filterFrom || '拥有区域'}}</text>
+      <text class="filter-icon">▼</text>
+    </view>
+    
+    <view class="filter-item" bindtap="onFilterTo">
+      <text class="filter-text">{{filterTo || '目标区域'}}</text>
+      <text class="filter-icon">▼</text>
     </view>
 
-    <!-- 你可以复制上面的 post-card，多来几条看看列表效果 -->
-
+    <!-- 重置按钮 -->
+    <view class="reset-btn" bindtap="onResetFilter" wx:if="{{filterDate || filterFrom || filterTo}}">
+      <text class="reset-icon">✕</text>
+    </view>
   </view>
 
+  <!-- 帖子列表 -->
+  <scroll-view class="post-list" scroll-y="{{true}}">
+    <view 
+      class="post-card" 
+      wx:for="{{filteredPostList}}" 
+      wx:key="id"
+      bindtap="onPostTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 左侧头像 -->
+      <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      
+      <!-- 右侧内容区 -->
+      <view class="post-content">
+        <!-- 用户昵称 -->
+        <text class="nickname">{{item.nickname}}</text>
+        
+        <!-- 换座日期 -->
+        <text class="date">{{item.matchDate}}</text>
+        
+        <!-- 拥有区域 → 目标区域 -->
+        <view class="area-info">
+          <text class="area-from">{{item.fromArea}}</text>
+          <text class="arrow">→</text>
+          <text class="area-to">{{item.toArea}}</text>
+        </view>
+      </view>
+      
+      <!-- 发布时间（右上角） -->
+      <text class="publish-time">{{item.publishTime}}</text>
+    </view>
+
+    <!-- 空状态提示 -->
+    <view class="empty-tip" wx:if="{{filteredPostList.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">暂无符合条件的换座需求</text>
+      <text class="empty-hint" bindtap="onResetFilter">点击重置筛选条件</text>
+    </view>
+  </scroll-view>
+
   <!-- 悬浮发布按钮 -->
-  <view class="publish-btn">
-    <text class="publish-text">+</text>
+  <view class="fab-button" bindtap="onPublish">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- 日期选择器弹窗 -->
+  <view class="picker-mask" wx:if="{{showDatePicker}}" bindtap="closeDatePicker">
+    <view class="picker-dialog" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择日期</text>
+        <text class="picker-close" bindtap="closeDatePicker">✕</text>
+      </view>
+      <view class="picker-content">
+        <view 
+          class="picker-option {{filterDate === item ? 'active' : ''}}" 
+          wx:for="{{dateOptions}}" 
+          wx:key="index"
+          bindtap="selectDate"
+          data-date="{{item}}"
+        >
+          <text>{{item}}</text>
+          <text class="check-icon" wx:if="{{filterDate === item}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拥有区域选择器弹窗 -->
+  <view class="picker-mask" wx:if="{{showFromPicker}}" bindtap="closeFromPicker">
+    <view class="picker-dialog" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择拥有区域</text>
+        <text class="picker-close" bindtap="closeFromPicker">✕</text>
+      </view>
+      <view class="picker-content">
+        <view 
+          class="picker-option {{filterFrom === item ? 'active' : ''}}" 
+          wx:for="{{areaOptions}}" 
+          wx:key="index"
+          bindtap="selectFrom"
+          data-area="{{item}}"
+        >
+          <text>{{item}}</text>
+          <text class="check-icon" wx:if="{{filterFrom === item}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标区域选择器弹窗 -->
+  <view class="picker-mask" wx:if="{{showToPicker}}" bindtap="closeToPicker">
+    <view class="picker-dialog" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择目标区域</text>
+        <text class="picker-close" bindtap="closeToPicker">✕</text>
+      </view>
+      <view class="picker-content">
+        <view 
+          class="picker-option {{filterTo === item ? 'active' : ''}}" 
+          wx:for="{{areaOptions}}" 
+          wx:key="index"
+          bindtap="selectTo"
+          data-area="{{item}}"
+        >
+          <text>{{item}}</text>
+          <text class="check-icon" wx:if="{{filterTo === item}}">✓</text>
+        </view>
+      </view>
+    </view>
   </view>
 
 </view>

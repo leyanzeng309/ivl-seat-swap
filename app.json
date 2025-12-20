@@ -2,9 +2,42 @@
   "pages": [
     "pages/index/index",
     "pages/apply-center/apply-center",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/publish/publish",
+    "pages/post-detail/post-detail"
   ],
   "window": {
-    "navigationBarTitleText": "IVL 换座"
-  }
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "IVL观赛换座",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/apply-center/apply-center",
+        "text": "申请中心",
+        "iconPath": "images/tab/apply.png",
+        "selectedIconPath": "images/tab/apply-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
 }

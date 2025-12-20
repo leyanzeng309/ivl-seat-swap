@@ -1,0 +1,183 @@
+<!-- pages/post-detail/post-detail.wxml -->
+<view class="container">
+
+<!-- 用户信息卡片 -->
+<view class="user-card">
+  <image class="avatar" src="{{postDetail.avatar}}" mode="aspectFill"></image>
+  <view class="user-info">
+    <text class="nickname">{{postDetail.nickname}}</text>
+    <text class="publish-time">{{postDetail.publishTime}}</text>
+  </view>
+</view>
+
+<!-- 换座信息卡片 -->
+<view class="detail-card">
+  <view class="detail-section">
+    <view class="section-title">
+      <text class="icon">📅</text>
+      <text>比赛日期</text>
+    </view>
+    <view class="section-content">
+      <text class="date-text">{{postDetail.matchDate}}</text>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="section-title">
+      <text class="icon">🎫</text>
+      <text>换座信息</text>
+    </view>
+    <view class="section-content">
+      <view class="swap-info">
+        <view class="area-box from">
+          <text class="area-label">拥有座位</text>
+          <text class="area-value">{{postDetail.fromArea}}</text>
+        </view>
+        <view class="arrow-box">
+          <text class="arrow">→</text>
+        </view>
+        <view class="area-box to">
+          <text class="area-label">想换座位</text>
+          <view class="area-list">
+            <text class="area-value" wx:for="{{postDetail.toAreas}}" wx:key="index">
+              {{item}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section" wx:if="{{postDetail.remark}}">
+    <view class="section-title">
+      <text class="icon">💬</text>
+      <text>备注说明</text>
+    </view>
+    <view class="section-content">
+      <text class="remark-text">{{postDetail.remark}}</text>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="section-title">
+      <text class="icon">📞</text>
+      <text>联系方式</text>
+    </view>
+    <view class="section-content">
+      <view class="contact-info">
+        <text class="contact-text">{{postDetail.contact}}</text>
+        <button class="copy-btn" bindtap="copyContact">复制</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 温馨提示 -->
+<view class="tips-card">
+  <view class="tips-title">
+    <text class="tips-icon">💡</text>
+    <text>换座提示</text>
+  </view>
+  <view class="tips-content">
+    <text class="tips-item">• 请核实对方座位信息的真实性</text>
+    <text class="tips-item">• 建议见面当场验证票据后再交换</text>
+    <text class="tips-item">• 注意个人财产和信息安全</text>
+    <text class="tips-item">• 如遇纠纷，请联系场馆工作人员</text>
+  </view>
+</view>
+
+<!-- 底部操作按钮 -->
+<view class="bottom-actions">
+  <button class="btn btn-contact" bindtap="contactUser">
+    <text class="btn-icon">💬</text>
+    <text>联系TA</text>
+  </button>
+  <button class="btn btn-apply" bindtap="applySwap">
+    <text class="btn-icon">🤝</text>
+    <text>申请换座</text>
+  </button>
+</view>
+
+<!-- 申请换座弹窗 -->
+<view class="modal-mask" wx:if="{{showApplyModal}}" bindtap="closeApplyModal">
+  <view class="modal-dialog" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">申请换座</text>
+      <text class="modal-close" bindtap="closeApplyModal">✕</text>
+    </view>
+    
+    <view class="modal-content">
+      <view class="modal-item">
+        <text class="modal-label">您想换哪个座位？</text>
+        <view class="target-area-picker" bindtap="showTargetPicker">
+          <text class="{{applyForm.targetArea ? 'selected' : 'placeholder'}}">
+            {{applyForm.targetArea || '请选择目标区域'}}
+          </text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="modal-item">
+        <text class="modal-label">您的座位信息</text>
+        <input 
+          class="modal-input" 
+          type="text"
+          placeholder="请输入您拥有的座位区域和排号"
+          value="{{applyForm.myArea}}"
+          bindinput="onMyAreaInput"
+        />
+      </view>
+
+      <view class="modal-item">
+        <text class="modal-label">您的联系方式</text>
+        <input 
+          class="modal-input" 
+          type="text"
+          placeholder="请输入微信号或手机号"
+          value="{{applyForm.myContact}}"
+          bindinput="onMyContactInput"
+        />
+      </view>
+
+      <view class="modal-item">
+        <text class="modal-label">留言（选填）</text>
+        <textarea 
+          class="modal-textarea" 
+          placeholder="可以说明您的换座意愿、补充信息等"
+          value="{{applyForm.message}}"
+          bindinput="onMessageInput"
+          maxlength="100"
+        />
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="closeApplyModal">取消</button>
+      <button class="modal-btn confirm" bindtap="submitApply">提交申请</button>
+    </view>
+  </view>
+</view>
+
+<!-- 目标区域选择器 -->
+<view class="picker-mask" wx:if="{{showTargetPicker}}" bindtap="closeTargetPicker">
+  <view class="picker-dialog" catchtap="stopPropagation">
+    <view class="picker-header">
+      <text class="picker-title">选择想换的座位</text>
+      <text class="picker-close" bindtap="closeTargetPicker">✕</text>
+    </view>
+    <view class="picker-content">
+      <view 
+        class="picker-option {{applyForm.targetArea === item ? 'active' : ''}}" 
+        wx:for="{{postDetail.toAreas}}" 
+        wx:key="index"
+        bindtap="selectTargetArea"
+        data-area="{{item}}"
+      >
+        <text>{{item}}</text>
+        <text class="check-icon" wx:if="{{applyForm.targetArea === item}}">✓</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

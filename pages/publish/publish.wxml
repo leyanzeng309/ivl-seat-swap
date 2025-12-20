@@ -1,0 +1,268 @@
+<!-- pages/publish/publish.wxml -->
+<view class="container">
+  
+  <!-- 表单区域 -->
+  <view class="form-section">
+    
+    <!-- 日期选择 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">比赛日期</text>
+        <text class="required">*</text>
+      </view>
+      <view class="form-input" bindtap="showDatePicker">
+        <text class="{{formData.matchDate ? 'input-text' : 'placeholder'}}">
+          {{formData.matchDate || '请选择比赛日期'}}
+        </text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 拥有区域 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">我拥有的座位</text>
+        <text class="required">*</text>
+      </view>
+      <view class="form-input" bindtap="showFromPicker">
+        <text class="{{formData.fromArea ? 'input-text' : 'placeholder'}}">
+          {{formData.fromArea || '请选择您拥有的座位区域'}}
+        </text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 目标区域（多选） -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">想换的座位</text>
+        <text class="required">*</text>
+        <text class="multi-hint">可多选</text>
+      </view>
+      <view class="form-input" bindtap="showToPicker">
+        <text class="{{formData.toAreas.length > 0 ? 'input-text' : 'placeholder'}}">
+          {{formData.toAreas.length > 0 ? (formData.toAreas.length + '个区域') : '请选择想换的座位区域'}}
+        </text>
+        <text class="arrow">›</text>
+      </view>
+      
+      <!-- 已选择的区域标签 -->
+      <view class="selected-tags" wx:if="{{formData.toAreas.length > 0}}">
+        <view class="tag" wx:for="{{formData.toAreas}}" wx:key="index">
+          <text class="tag-text">{{item}}</text>
+          <text class="tag-close" bindtap="removeToArea" data-area="{{item}}">✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">联系方式</text>
+        <text class="required">*</text>
+      </view>
+      <input 
+        class="form-input-text" 
+        type="text"
+        placeholder="请输入微信号或手机号"
+        value="{{formData.contact}}"
+        bindinput="onContactInput"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 备注说明 -->
+    <view class="form-item">
+      <view class="form-label">
+        <text class="label-text">备注说明</text>
+        <text class="optional">（选填）</text>
+      </view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="可以补充说明您的换座需求、座位详情等信息"
+        value="{{formData.remark}}"
+        bindinput="onRemarkInput"
+        maxlength="200"
+        show-confirm-bar="{{false}}"
+        auto-height
+      />
+      <view class="char-count">{{formData.remark.length}}/200</view>
+    </view>
+
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section">
+    <view class="tips-title">
+      <text class="tips-icon">💡</text>
+      <text>温馨提示</text>
+    </view>
+    <view class="tips-content">
+      <text class="tips-item">• 请确保填写真实有效的座位信息</text>
+      <text class="tips-item">• 可以选择多个目标区域，增加换座成功率</text>
+      <text class="tips-item">• 建议在备注中说明座位排号等详细信息</text>
+      <text class="tips-item">• 请保持联系方式畅通，方便其他用户联系</text>
+      <text class="tips-item">• 换座成功后请及时删除帖子</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <button class="btn btn-cancel" bindtap="onCancel">取消</button>
+    <button class="btn btn-submit" bindtap="onSubmit">发布</button>
+  </view>
+
+  <!-- 日期选择器 -->
+  <view class="picker-mask" wx:if="{{showDatePicker}}" bindtap="closeDatePicker">
+    <view class="picker-dialog" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择比赛日期</text>
+        <text class="picker-close" bindtap="closeDatePicker">✕</text>
+      </view>
+      <view class="picker-content">
+        <view 
+          class="picker-option {{formData.matchDate === item ? 'active' : ''}}" 
+          wx:for="{{dateOptions}}" 
+          wx:key="index"
+          bindtap="selectDate"
+          data-date="{{item}}"
+        >
+          <text>{{item}}</text>
+          <text class="check-icon" wx:if="{{formData.matchDate === item}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拥有区域选择器 -->
+  <view class="picker-mask" wx:if="{{showFromPicker}}" bindtap="closeFromPicker">
+    <view class="picker-dialog" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择拥有的座位</text>
+        <text class="picker-close" bindtap="closeFromPicker">✕</text>
+      </view>
+      <view class="picker-content">
+        <!-- 内场区域 -->
+        <view class="area-group">
+          <view class="area-group-title">内场区域</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{formData.fromArea === item ? 'active' : ''}}"
+              wx:for="{{innerAreaOptions}}" 
+              wx:key="index"
+              bindtap="selectFrom"
+              data-area="{{item}}"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+        <!-- 一层看台 -->
+        <view class="area-group">
+          <view class="area-group-title">一层看台</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{formData.fromArea === item ? 'active' : ''}}"
+              wx:for="{{floor1AreaOptions}}" 
+              wx:key="index"
+              bindtap="selectFrom"
+              data-area="{{item}}"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+        <!-- 二层看台 -->
+        <view class="area-group">
+          <view class="area-group-title">二层看台</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{formData.fromArea === item ? 'active' : ''}}"
+              wx:for="{{floor2AreaOptions}}" 
+              wx:key="index"
+              bindtap="selectFrom"
+              data-area="{{item}}"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标区域选择器（多选） -->
+  <view class="picker-mask" wx:if="{{showToPicker}}" bindtap="closeToPicker">
+    <view class="picker-dialog multi-select" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择想换的座位（可多选）</text>
+        <text class="picker-close" bindtap="closeToPicker">✕</text>
+      </view>
+      
+      <!-- 已选择提示 -->
+      <view class="selected-info" wx:if="{{formData.toAreas.length > 0}}">
+        <text class="selected-count">已选择 {{formData.toAreas.length}} 个区域</text>
+        <text class="clear-btn" bindtap="clearAllToAreas">清空</text>
+      </view>
+
+      <view class="picker-content">
+        <!-- 内场区域 -->
+        <view class="area-group">
+          <view class="area-group-title">内场区域</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{isAreaSelected(item) ? 'active' : ''}} {{formData.fromArea === item ? 'disabled' : ''}}"
+              wx:for="{{innerAreaOptions}}" 
+              wx:key="index"
+              bindtap="toggleToArea"
+              data-area="{{item}}"
+            >
+              {{item}}
+              <text class="check-mark" wx:if="{{isAreaSelected(item)}}">✓</text>
+            </view>
+          </view>
+        </view>
+        <!-- 一层看台 -->
+        <view class="area-group">
+          <view class="area-group-title">一层看台</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{isAreaSelected(item) ? 'active' : ''}} {{formData.fromArea === item ? 'disabled' : ''}}"
+              wx:for="{{floor1AreaOptions}}" 
+              wx:key="index"
+              bindtap="toggleToArea"
+              data-area="{{item}}"
+            >
+              {{item}}
+              <text class="check-mark" wx:if="{{isAreaSelected(item)}}">✓</text>
+            </view>
+          </view>
+        </view>
+        <!-- 二层看台 -->
+        <view class="area-group">
+          <view class="area-group-title">二层看台</view>
+          <view class="area-grid">
+            <view 
+              class="area-grid-item {{isAreaSelected(item) ? 'active' : ''}} {{formData.fromArea === item ? 'disabled' : ''}}"
+              wx:for="{{floor2AreaOptions}}" 
+              wx:key="index"
+              bindtap="toggleToArea"
+              data-area="{{item}}"
+            >
+              {{item}}
+              <text class="check-mark" wx:if="{{isAreaSelected(item)}}">✓</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部确认按钮 -->
+      <view class="picker-footer">
+        <button class="picker-confirm-btn" bindtap="confirmToAreas">
+          确定（已选{{formData.toAreas.length}}个）
+        </button>
+      </view>
+    </view>
+  </view>
+
+</view>
