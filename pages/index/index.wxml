@@ -1,7 +1,47 @@
-<!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    Weixin
+<!-- pages/index/index.wxml -->
+
+<!-- 整个页面容器 -->
+<view class="page">
+
+  <!-- 顶部筛选栏 -->
+  <view class="filter-bar">
+    <text class="filter-text">筛选：日期 / 拥有区域 / 目标区域</text>
   </view>
-</scroll-view>
+
+  <!-- 换座帖列表 -->
+  <view class="post-list">
+
+    <!-- 单条换座帖卡片 -->
+    <view class="post-card">
+
+      <!-- 左侧头像 -->
+      <image
+        class="avatar"
+        src="https://via.placeholder.com/80"
+        mode="aspectFill"
+      />
+
+      <!-- 中间信息 -->
+      <view class="post-info">
+        <text class="nickname">IVL-选手昵称</text>
+        <text class="seat-info">拥有区域：A区 5排</text>
+        <text class="date">日期：2025-01-01</text>
+      </view>
+
+      <!-- 右侧发布时间 -->
+      <view class="post-time">
+        <text class="time-text">2小时前</text>
+      </view>
+
+    </view>
+
+    <!-- 你可以复制上面的 post-card，多来几条看看列表效果 -->
+
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="publish-btn">
+    <text class="publish-text">+</text>
+  </view>
+
+</view>

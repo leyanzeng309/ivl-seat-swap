@@ -1,10 +1,99 @@
-/**index.wxss**/
-page {
-  height: 100vh;
+/* 整个页面背景 */
+.page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 顶部筛选栏 */
+.filter-bar {
+  background-color: #ffffff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eaeaea;
+}
+
+.filter-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 帖子列表 */
+.post-list {
+  padding: 20rpx;
+}
+
+/* 单条卡片 */
+.post-card {
+  display: flex;
+  flex-direction: row;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 头像 */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+/* 中间信息区域 */
+.post-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
-.scrollarea {
-  flex: 1;
-  overflow-y: hidden;
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.seat-info {
+  font-size: 24rpx;
+  color: #555555;
+  margin-bottom: 6rpx;
+}
+
+.date {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 右侧时间 */
+.post-time {
+  display: flex;
+  align-items: flex-start;
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: #aaaaaa;
+}
+
+/* 右下角悬浮发布按钮 */
+.publish-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #4a90e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(74, 144, 226, 0.4);
+}
+
+.publish-text {
+  font-size: 60rpx;
+  color: #ffffff;
+  line-height: 1;
 }
