@@ -8,7 +8,7 @@ Page({
     // 筛选条件
     filterDate: '',
     filterFrom: '',
-    filterTo: '',
+    filterToAreas: [], // 改为数组，支持多选
     
     // 选择器显示状态
     showDatePicker: false,
@@ -73,7 +73,7 @@ Page({
       '二层 318'
     ],
     
-    // 原始帖子列表 - 使用新的日期和区域
+    // 原始帖子列表
     postList: [
       {
         id: 1,
@@ -227,7 +227,7 @@ Page({
   },
 
   /**
-   * 打开目标区域筛选器
+   * 打开目标区域筛选器（多选）
    */
   onFilterTo() {
     this.setData({
@@ -236,24 +236,62 @@ Page({
   },
 
   /**
-   * 关闭目标区域筛选器
+   * 关闭目标区域筛选器（点击X关闭，不筛选）
    */
-  closeToPicker() {
+  closeToPickerWithoutConfirm() {
     this.setData({
       showToPicker: false
     });
   },
 
   /**
-   * 选择目标区域
+   * 切换目标区域选择（多选）
    */
-  selectTo(e) {
+  toggleToArea(e) {
     const area = e.currentTarget.dataset.area;
+    const { filterToAreas } = this.data;
+
+    // 切换选择状态
+    const index = filterToAreas.indexOf(area);
+    let newFilterToAreas = [...filterToAreas];
+
+    if (index > -1) {
+      // 已选择，则取消选择
+      newFilterToAreas.splice(index, 1);
+    } else {
+      // 未选择，则添加
+      newFilterToAreas.push(area);
+    }
+
     this.setData({
-      filterTo: area,
+      filterToAreas: newFilterToAreas
+    });
+  },
+
+  /**
+   * 判断目标区域是否已选择
+   */
+  isToAreaSelected(area) {
+    return this.data.filterToAreas.indexOf(area) > -1;
+  },
+
+  /**
+   * 确认目标区域选择
+   */
+  confirmToAreas() {
+    this.setData({
       showToPicker: false
     }, () => {
       this.filterPosts();
+    });
+  },
+
+  /**
+   * 清空所有目标区域
+   */
+  clearAllToAreas() {
+    this.setData({
+      filterToAreas: []
     });
   },
 
@@ -264,7 +302,7 @@ Page({
     this.setData({
       filterDate: '',
       filterFrom: '',
-      filterTo: '',
+      filterToAreas: [],
       filteredPostList: this.data.postList
     });
     
@@ -279,7 +317,7 @@ Page({
    * 根据筛选条件过滤帖子
    */
   filterPosts() {
-    const { filterDate, filterFrom, filterTo, postList } = this.data;
+    const { filterDate, filterFrom, filterToAreas, postList } = this.data;
     
     let filtered = postList;
     
@@ -293,9 +331,11 @@ Page({
       filtered = filtered.filter(post => post.fromArea === filterFrom);
     }
     
-    // 按目标区域筛选
-    if (filterTo) {
-      filtered = filtered.filter(post => post.toArea === filterTo);
+    // 按目标区域筛选（多选：只要帖子的目标区域在选中的区域列表中即可）
+    if (filterToAreas.length > 0) {
+      filtered = filtered.filter(post => {
+        return filterToAreas.includes(post.toArea);
+      });
     }
     
     this.setData({
@@ -312,36 +352,38 @@ Page({
         duration: 2000
       });
     }
-  },
-
-  /**
-   * 阻止事件冒泡
-   */
-  stopPropagation() {
+    },
+    /**
+    
+    阻止事件冒泡
+    */
+    stopPropagation() {
     // 阻止点击弹窗内容时关闭弹窗
-  },
-
-  /**
-   * 点击帖子卡片
-   */
-  onPostTap(e) {
+    },
+    
+    /**
+    
+    点击帖子卡片
+    */
+    onPostTap(e) {
     const postId = e.currentTarget.dataset.id;
     console.log('点击了帖子，ID:', postId);
     
-    wx.showToast({
-      title: `查看帖子 ${postId}`,
-      icon: 'none'
+    // 跳转到帖子详情页
+    wx.navigateTo({
+      url: `/pages/post-detail/post-detail?id=${postId}`
     });
-  },
-
-  /**
- * 点击发布按钮
- */
-onPublish() {
-  console.log('点击发布按钮');
-  wx.navigateTo({
-    url: '/pages/publish/publish'
-  });
-}
-
-})
+    },
+    /**
+    
+    点击发布按钮
+    */
+    onPublish() {
+    console.log('点击发布按钮');
+    
+    // 跳转到发布页面
+    wx.navigateTo({
+      url: '/pages/publish/publish'
+    });
+    }
+    })

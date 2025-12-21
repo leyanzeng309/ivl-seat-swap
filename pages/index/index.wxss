@@ -242,6 +242,10 @@
   animation: slideUp 0.3s;
 }
 
+.picker-dialog.multi-select {
+  max-height: 80vh;
+}
+
 @keyframes slideUp {
   from {
     transform: translateY(100%);
@@ -281,6 +285,7 @@
   padding: 16rpx 0;
 }
 
+/* 日期和单选选项 */
 .picker-option {
   display: flex;
   justify-content: space-between;
@@ -304,4 +309,75 @@
   font-size: 32rpx;
   color: #667eea;
   font-weight: bold;
+}
+
+/* ========== 多选相关样式 ========== */
+
+/* 已选择提示栏 */
+.selected-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 40rpx;
+  background-color: #f0f2ff;
+}
+
+.selected-count {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.clear-btn {
+  font-size: 26rpx;
+  color: #ff6b6b;
+  padding: 8rpx 20rpx;
+  background-color: #ffe8e8;
+  border-radius: 8rpx;
+}
+
+/* 多选选项 */
+.picker-option-multi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  font-size: 30rpx;
+  color: #333;
+  transition: background-color 0.3s;
+  position: relative;
+}
+
+.picker-option-multi:active {
+  background-color: #f8f8f8;
+}
+
+.picker-option-multi.active {
+  color: #667eea;
+  background-color: #f0f2ff;
+}
+
+/* 选择器底部确认按钮 */
+.picker-footer {
+  padding: 24rpx 40rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background-color: #fff;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.picker-confirm-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-confirm-btn:active {
+  opacity: 0.8;
 }

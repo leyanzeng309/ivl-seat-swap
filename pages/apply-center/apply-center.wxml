@@ -1,2 +1,200 @@
-<!--pages/apply-center/apply-center.wxml-->
-<text>pages/apply-center/apply-center.wxml</text>
+<!-- pages/apply-center/apply-center.wxml -->
+<view class="container">
+  
+  <!-- 顶部Tab导航 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 0 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="0"
+    >
+      <text class="tab-text">我收到的</text>
+      <view class="badge" wx:if="{{receivedCount > 0}}">{{receivedCount}}</view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 1 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="1"
+    >
+      <text class="tab-text">我发出的</text>
+      <view class="badge" wx:if="{{sentCount > 0}}">{{sentCount}}</view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content">
+    
+    <!-- 我收到的申请 -->
+    <scroll-view 
+      class="list-container" 
+      scroll-y="{{true}}"
+      wx:if="{{currentTab === 0}}"
+    >
+      <view 
+        class="apply-card received"
+        wx:for="{{receivedList}}" 
+        wx:key="id"
+      >
+        <!-- 申请者信息 -->
+        <view class="card-header">
+          <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="user-info">
+            <text class="nickname">{{item.nickname}}</text>
+            <text class="apply-time">{{item.applyTime}}</text>
+          </view>
+          <view class="status-badge {{item.status}}">
+            {{item.status === 'pending' ? '待处理' : item.status === 'approved' ? '已同意' : '已拒绝'}}
+          </view>
+        </view>
+
+        <!-- 申请详情 -->
+        <view class="card-body">
+          <view class="info-row">
+            <text class="label">比赛日期：</text>
+            <text class="value">{{item.matchDate}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">申请换取：</text>
+            <text class="value highlight">{{item.targetArea}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">对方拥有：</text>
+            <text class="value">{{item.theirArea}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.message}}">
+            <text class="label">留言：</text>
+            <text class="value">{{item.message}}</text>
+          </view>
+          <view class="info-row contact-row" wx:if="{{item.status === 'approved'}}">
+            <text class="label">联系方式：</text>
+            <text class="value contact">{{item.theirContact}}</text>
+            <text class="copy-btn" bindtap="copyContact" data-contact="{{item.theirContact}}">复制</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="card-footer" wx:if="{{item.status === 'pending'}}">
+          <button 
+            class="action-btn reject" 
+            bindtap="handleReject"
+            data-id="{{item.id}}"
+          >
+            拒绝
+          </button>
+          <button 
+            class="action-btn approve" 
+            bindtap="handleApprove"
+            data-id="{{item.id}}"
+          >
+            同意换座
+          </button>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{receivedList.length === 0}}">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无收到的申请</text>
+        <text class="empty-hint">当有人申请您的换座帖时会显示在这里</text>
+      </view>
+    </scroll-view>
+
+    <!-- 我发出的申请 -->
+    <scroll-view 
+      class="list-container" 
+      scroll-y="{{true}}"
+      wx:if="{{currentTab === 1}}"
+    >
+      <view 
+        class="apply-card sent"
+        wx:for="{{sentList}}" 
+        wx:key="id"
+      >
+        <!-- 申请信息 -->
+        <view class="card-header">
+          <image class="avatar" src="{{item.targetAvatar}}" mode="aspectFill"></image>
+          <view class="user-info">
+            <text class="nickname">申请给 {{item.targetNickname}}</text>
+            <text class="apply-time">{{item.applyTime}}</text>
+          </view>
+          <view class="status-badge {{item.status}}">
+            {{item.status === 'pending' ? '等待回复' : item.status === 'approved' ? '已同意' : '已拒绝'}}
+          </view>
+        </view>
+
+        <!-- 申请详情 -->
+        <view class="card-body">
+          <view class="info-row">
+            <text class="label">比赛日期：</text>
+            <text class="value">{{item.matchDate}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">想换取：</text>
+            <text class="value highlight">{{item.targetArea}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">我提供：</text>
+            <text class="value">{{item.myArea}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.message}}">
+            <text class="label">我的留言：</text>
+            <text class="value">{{item.message}}</text>
+          </view>
+          
+          <!-- 对方同意后显示联系方式 -->
+          <view class="success-box" wx:if="{{item.status === 'approved'}}">
+            <text class="success-title">🎉 对方已同意换座！</text>
+            <view class="info-row contact-row">
+              <text class="label">联系方式：</text>
+              <text class="value contact">{{item.targetContact}}</text>
+              <text class="copy-btn" bindtap="copyContact" data-contact="{{item.targetContact}}">复制</text>
+            </view>
+          </view>
+
+          <!-- 对方拒绝提示 -->
+          <view class="reject-box" wx:if="{{item.status === 'rejected'}}">
+            <text class="reject-title">😔 对方拒绝了您的申请</text>
+            <text class="reject-hint">您可以继续寻找其他换座机会</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="card-footer" wx:if="{{item.status === 'pending'}}">
+          <button 
+            class="action-btn cancel" 
+            bindtap="handleCancel"
+            data-id="{{item.id}}"
+          >
+            取消申请
+          </button>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{sentList.length === 0}}">
+        <text class="empty-icon">📤</text>
+        <text class="empty-text">暂无发出的申请</text>
+        <text class="empty-hint">去首页申请心仪的座位吧</text>
+      </view>
+    </scroll-view>
+
+  </view>
+
+  <!-- 确认同意对话框 -->
+  <view class="modal-mask" wx:if="{{showApproveModal}}" bindtap="closeApproveModal">
+    <view class="modal-dialog" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">确认同意换座</text>
+      </view>
+      <view class="modal-content">
+        <text class="modal-text">同意后，对方将能看到您的联系方式</text>
+        <text class="modal-hint">请确保您的联系方式准确无误</text>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeApproveModal">取消</button>
+        <button class="modal-btn confirm" bindtap="confirmApprove">确认同意</button>
+      </view>
+    </view>
+  </view>
+
+</view>

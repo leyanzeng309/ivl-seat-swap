@@ -14,12 +14,12 @@
     </view>
     
     <view class="filter-item" bindtap="onFilterTo">
-      <text class="filter-text">{{filterTo || '目标区域'}}</text>
+      <text class="filter-text">{{filterToAreas.length > 0 ? (filterToAreas.length + '个区域') : '目标区域'}}</text>
       <text class="filter-icon">▼</text>
     </view>
 
     <!-- 重置按钮 -->
-    <view class="reset-btn" bindtap="onResetFilter" wx:if="{{filterDate || filterFrom || filterTo}}">
+    <view class="reset-btn" bindtap="onResetFilter" wx:if="{{filterDate || filterFrom || filterToAreas.length > 0}}">
       <text class="reset-icon">✕</text>
     </view>
   </view>
@@ -113,24 +113,38 @@
     </view>
   </view>
 
-  <!-- 目标区域选择器弹窗 -->
-  <view class="picker-mask" wx:if="{{showToPicker}}" bindtap="closeToPicker">
-    <view class="picker-dialog" catchtap="stopPropagation">
+  <!-- 目标区域选择器弹窗（多选） -->
+  <view class="picker-mask" wx:if="{{showToPicker}}" bindtap="stopPropagation">
+    <view class="picker-dialog multi-select" catchtap="stopPropagation">
       <view class="picker-header">
-        <text class="picker-title">选择目标区域</text>
-        <text class="picker-close" bindtap="closeToPicker">✕</text>
+        <text class="picker-title">选择目标区域（可多选）</text>
+        <text class="picker-close" bindtap="closeToPickerWithoutConfirm">✕</text>
       </view>
+      
+      <!-- 已选择提示 -->
+      <view class="selected-info" wx:if="{{filterToAreas.length > 0}}">
+        <text class="selected-count">已选择 {{filterToAreas.length}} 个区域</text>
+        <text class="clear-btn" bindtap="clearAllToAreas">清空</text>
+      </view>
+
       <view class="picker-content">
         <view 
-          class="picker-option {{filterTo === item ? 'active' : ''}}" 
+          class="picker-option-multi {{isToAreaSelected(item) ? 'active' : ''}}" 
           wx:for="{{areaOptions}}" 
           wx:key="index"
-          bindtap="selectTo"
+          bindtap="toggleToArea"
           data-area="{{item}}"
         >
           <text>{{item}}</text>
-          <text class="check-icon" wx:if="{{filterTo === item}}">✓</text>
+          <text class="check-icon" wx:if="{{isToAreaSelected(item)}}">✓</text>
         </view>
+      </view>
+
+      <!-- 底部确认按钮 -->
+      <view class="picker-footer">
+        <button class="picker-confirm-btn" bindtap="confirmToAreas">
+          确定{{filterToAreas.length > 0 ? '（已选' + filterToAreas.length + '个）' : ''}}
+        </button>
       </view>
     </view>
   </view>
