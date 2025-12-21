@@ -32,27 +32,25 @@ IVL Seat Swap 是一款微信小程序，主要功能包括：
 
 ---
 
----
-
 ## 🚀 本地运行方式
 
 - **1️⃣ 克隆项目**
-git clone https://github.com/leyanzeng309/ivl-seat-swap.git
+  - git clone https://github.com/leyanzeng309/ivl-seat-swap.git
 - **2️⃣ 打开微信开发者工具**
-选择 导入项目
+  - 选择 导入项目
 
-项目目录选择 ivl-seat-swap
+  - 项目目录选择 ivl-seat-swap
 
-AppID：
+  - AppID：
 
-开发者本人使用自己的 AppID
+  - 开发者本人使用自己的 AppID
 
-其他协作者可选择「测试号」或「不使用 AppID（仅本地开发）」
+  - 其他协作者可选择「测试号」或「不使用 AppID（仅本地开发）」
 
 - **3️⃣ 运行**
-直接点击 编译
+  - 直接点击 编译
 
-使用模拟器或真机预览
+  - 使用模拟器或真机预览
 
 ---
 
