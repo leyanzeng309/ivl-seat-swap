@@ -53,10 +53,13 @@ ivl-seat-swap/
 ├─ project.private.config.json
 └─ sitemap.json
 
-🚀 本地运行方式
-1️⃣ 克隆项目
+---
+
+## 🚀 本地运行方式
+
+- **1️⃣ 克隆项目**
 git clone https://github.com/leyanzeng309/ivl-seat-swap.git
-2️⃣ 打开微信开发者工具
+- **2️⃣ 打开微信开发者工具**
 选择 导入项目
 
 项目目录选择 ivl-seat-swap
@@ -67,7 +70,7 @@ AppID：
 
 其他协作者可选择「测试号」或「不使用 AppID（仅本地开发）」
 
-3️⃣ 运行
+- **3️⃣ 运行**
 直接点击 编译
 
 使用模拟器或真机预览
