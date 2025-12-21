@@ -32,27 +32,6 @@ IVL Seat Swap 是一款微信小程序，主要功能包括：
 
 ---
 
-## 📂 项目结构说明
-
-```text
-ivl-seat-swap/
-│
-├─ app.js                 # 小程序入口逻辑
-├─ app.json               # 全局配置（页面注册等）
-├─ app.wxss               # 全局样式
-│
-├─ pages/
-│  ├─ index/              # 首页（座位浏览 / 入口）
-│  ├─ apply-center/       # 申请中心（发布 / 申请座位）
-│  └─ profile/            # 个人中心
-│
-├─ components/
-│  └─ navigation-bar/     # 自定义导航栏组件
-│
-├─ project.config.json    # 微信开发者工具配置
-├─ project.private.config.json
-└─ sitemap.json
-
 ---
 
 ## 🚀 本地运行方式
@@ -74,3 +53,26 @@ AppID：
 直接点击 编译
 
 使用模拟器或真机预览
+
+---
+
+## 📂 项目结构说明
+
+```text
+ivl-seat-swap/
+│
+├─ app.js                 # 小程序入口逻辑
+├─ app.json               # 全局配置（页面注册等）
+├─ app.wxss               # 全局样式
+│
+├─ pages/
+│  ├─ index/              # 首页（座位浏览 / 入口）
+│  ├─ apply-center/       # 申请中心（发布 / 申请座位）
+│  └─ profile/            # 个人中心
+│
+├─ components/
+│  └─ navigation-bar/     # 自定义导航栏组件
+│
+├─ project.config.json    # 微信开发者工具配置
+├─ project.private.config.json
+└─ sitemap.json
