@@ -4,7 +4,9 @@
     "pages/apply-center/apply-center",
     "pages/publish/publish",
     "pages/post-detail/post-detail",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "components/cloudfunctions/login/index.js",
+    "components/cloudfunctions/login/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
